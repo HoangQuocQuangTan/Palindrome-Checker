@@ -1,0 +1,195 @@
+/* ========================================
+  1. KHAI BÁO BIẾN (VARIABLES)
+  ======================================== 
+  Định nghĩa màu sắc và font chữ ở một nơi để dễ dàng quản lý và thay đổi đồng bộ.
+*/
+:root {
+    --primary-bg: #4C3D19;        /* Màu nền chính (Nâu đậm) */
+    --text-color: #CFBB99;        /* Màu chữ (Be nhạt) */
+    --hover-color: #6A5326;       /* Màu khi rê chuột (Nâu sáng hơn) */
+    --font-main: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ========================================
+  2. CÀI ĐẶT CHUNG (GLOBAL STYLES)
+  ======================================== 
+*/
+
+/* Đảm bảo padding và border được tính vào kích thước tổng của phần tử */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--primary-bg);
+    margin: 0; /* Xóa margin mặc định của trình duyệt */
+    /* Font chữ được đặt ở đây sẽ kế thừa cho toàn bộ trang */
+    font-family: var(--font-main); 
+}
+
+/* ========================================
+  3. BỐ CỤC CHÍNH (LAYOUT)
+  ======================================== 
+*/
+.main-content {
+    display: flex;
+    flex-direction: column; /* Xếp các phần tử theo chiều dọc */
+    justify-content: center; /* Căn giữa theo chiều dọc */
+    align-items: center;     /* Căn giữa theo chiều ngang */
+    min-height: 100vh;       /* Chiều cao tối thiểu bằng 100% màn hình */
+    color: var(--text-color);
+    text-align: center;      /* Căn giữa nội dung văn bản */
+    padding: 0 15px;         /* Khoảng đệm an toàn cho màn hình nhỏ */
+}
+
+/* ========================================
+  4. CÁC THÀNH PHẦN GIAO DIỆN (COMPONENTS)
+  ======================================== 
+*/
+
+/* --- Ô nhập liệu (Input) --- */
+#text-input {
+    width: 100%;
+    max-width: 320px;       /* Giới hạn chiều rộng tối đa mặc định */
+    border-radius: 10px;
+    padding: 10px 5px;
+    font-size: large;
+    color: var(--primary-bg);
+    background-color: var(--text-color);
+    border: none;
+    text-align: center;
+}
+
+/* Loại bỏ đường viền mặc định khi click vào input */
+#text-input:focus {
+    outline: none;
+}
+
+/* --- Nút bấm (Button) --- */
+#check-btn {
+    margin: 2rem 0; /* Khoảng cách trên và dưới */
+    border-radius: 10px;
+    border: none;
+    width: 150px;
+    padding: 5px;
+    font-family: inherit; /* Kế thừa font từ body */
+    color: var(--primary-bg);
+    background-color: var(--text-color);
+    font-size: medium;
+    cursor: pointer; /* Con trỏ chuột biến thành hình bàn tay */
+    
+    /* Chuẩn bị cho hiệu ứng chuyển động mượt mà */
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+
+/* Hiệu ứng khi rê chuột (Hover) hoặc focus */
+#check-btn:hover, 
+#check-btn:focus-visible {
+    transform: translateY(-2px); /* Nổi lên nhẹ */
+    color: var(--hover-color);
+    box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.25); /* Đổ bóng */
+}
+
+/* Hiệu ứng khi nhấn giữ (Active) */
+#check-btn:active {
+    transform: translateY(0); /* Trở về vị trí cũ */
+    box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.2); /* Giảm bóng */
+}
+
+/* --- Khu vực hiển thị kết quả --- */
+.result-box {
+    font-size: x-large;
+    text-decoration: underline;
+    text-underline-offset: 8px; /* Khoảng cách gạch chân */
+    margin-bottom: 1rem;
+}
+
+/* --- Đoạn văn giải thích --- */
+.explain {
+    margin-top: 40px;
+    font-size: large;
+    max-width: 640px; /* Giới hạn chiều rộng để dễ đọc */
+    line-height: 1.5;
+}
+
+/* ========================================
+  5. RESPONSIVE DESIGN (THIẾT KẾ ĐÁP ỨNG)
+  ======================================== 
+  Điều chỉnh giao diện cho các kích thước màn hình khác nhau.
+*/
+
+/* --- Màn hình điện thoại nhỏ (<= 426px) --- */
+@media (max-width: 426px) {
+    #text-input {
+        width: 90%; /* Tận dụng chiều rộng màn hình nhỏ */
+    }
+
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.25rem; }
+    .result-box { font-size: large; }
+    .explain { font-size: 0.95rem; }
+}
+
+/* --- Máy tính bảng & Điện thoại lớn (427px - 769px) --- */
+@media (min-width: 427px) and (max-width: 769px) {
+    .main-content {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 24px;
+        gap: 8px;
+    }
+
+    h1 { font-size: 2.25rem; }
+    h2 { font-size: 1.375rem; }
+    h3 { font-size: 1.125rem; }
+
+    #text-input {
+        max-width: 520px; /* Mở rộng ô input hơn so với mobile */
+        font-size: 1.05rem;
+    }
+
+    #check-btn {
+        width: 180px;
+        padding: 10px 12px;
+        margin: 1.5rem 0;
+        font-size: 1rem;
+    }
+
+    .result-box { font-size: 1.25rem; }
+}
+
+/* --- Màn hình lớn / Desktop (>= 770px) --- */
+@media (min-width: 770px) {
+    .main-content {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 40px 24px;
+        gap: 12px;
+    }
+
+    h1 { font-size: 2.75rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.125rem; }
+
+    #text-input {
+        width: 560px; /* Input rộng nhất trên màn hình lớn */
+        max-width: 100%;
+        font-size: 1.125rem;
+    }
+
+    #check-btn {
+        width: 200px;
+        padding: 12px 14px;
+        font-size: 1.05rem;
+        margin: 1.25rem 0 2rem 0;
+    }
+
+    .result-box { font-size: 1.35rem; }
+
+    .explain {
+        width: min(70ch, 80%); /* Giới hạn khoảng 70 ký tự/dòng để tối ưu khả năng đọc */
+        line-height: 1.7;
+        font-size: 1.05rem;
+    }
+}
